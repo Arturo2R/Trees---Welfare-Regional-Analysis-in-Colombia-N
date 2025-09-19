@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hpcc-js/observablehq-compiler/dist/index.css">
+  <script src="https://cdn.jsdelivr.net/npm/@observablehq/runtime/dist/runtime.umd.js" type="text/javascript" charset="utf-8"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@hpcc-js/observablehq-compiler/dist/index.min.js" type="text/javascript" charset="utf-8"></script>
+  <script>
+    var compilerMod = window["@hpcc-js/observablehq-compiler"]
+  </script>
+</head>
+
+<body>
+  <div id="placeholder" class="observablehq-root">
+  </div>
+  <script type="module">
+    const notebook = {
+    "files": [],
+    "nodes": [
+        {
+            "id": 0,
+            "mode": "js",
+            "value": "Plot.plot({\r\n  width: 800,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.2,\r\n    }),\r\n    Plot.geo(parcelas, {\r\n      fill: (d) =>\r\n          d.properties.distancia_a_El_Golf\r\n    })\r\n  ],\r\n  color: {\r\n    scheme: \"Turbo\",\r\n    type: \"linear\",\r\n    legend: true // Add the legend\r\n  }\r\n})",
+            "start": 0,
+            "end": 371
+        }
+    ]
+};
+    const placeholder = document.getElementById("placeholder");
+    const compiledNB = await compilerMod.compile(notebook);
+    const library = new observablehq.Library();
+    const runtime = new observablehq.Runtime(library);
+    compiledNB(runtime, name => {
+      const div = document.createElement("div");
+      placeholder.appendChild(div);
+      return new observablehq.Inspector(div);
+    });
+  </script>
+</body>
+
+</html>

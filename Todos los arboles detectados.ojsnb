@@ -1,0 +1,593 @@
+{
+    "id": "d6f589924c6bc593",
+    "slug": null,
+    "trashed": false,
+    "description": "",
+    "likes": 0,
+    "publish_level": "live",
+    "forks": 0,
+    "fork_of": null,
+    "has_importers": false,
+    "update_time": "2025-06-02T17:38:36.388Z",
+    "first_public_version": 385,
+    "paused_version": null,
+    "publish_time": "2025-05-31T22:13:35.645Z",
+    "publish_version": 586,
+    "latest_version": 586,
+    "thumbnail": null,
+    "default_thumbnail": null,
+    "roles": [],
+    "sharing": null,
+    "edits": [
+        {
+            "node_id": 8,
+            "value": "dbClient = DuckDBClient.of({ arbolado: FileAttachment(\"arbolado.parquet\") })"
+        },
+        {
+            "node_id": 131,
+            "value": "mutable puntos = []"
+        },
+        {
+            "node_id": 150,
+            "value": "maping.map.on(\"moveend\", async () => {\n  const bounds = maping.map.getBounds();\n  console.log(bounds);\n  const query = `\n    SELECT lat, lon FROM arbolado\n    WHERE lat BETWEEN ${bounds.getSouth()} AND ${bounds.getNorth()}\n    AND lon BETWEEN ${bounds.getWest()} AND ${bounds.getEast()};\n  `;\n  const result = await dbClient.query(query);\n\n  mutable puntos = result;\n})"
+        },
+        {
+            "node_id": 235,
+            "value": "Plot.plot({\n  width: 1600,\n  projection: {\n    type: \"reflect-y\",\n    domain: barrios\n  },\n  marks: [\n    Plot.geo(barrios, {\n      strokeOpacity: 0.6,\n      color: \"spectral\",\n      title: (d) => `${d.properties.NOMBRE}`\n    }),\n    Plot.dot(todos, {\n      x: \"lon\",\n      y: \"lat\",\n      strokeOpacity: 0.6,\n      color: \"green\",\n      stroke: \"darkgreen\",\n      r: 0.3\n    })\n  ]\n})"
+        },
+        {
+            "node_id": 247,
+            "value": "barrios = FileAttachment(\"barrios.geojson\").json()\n"
+        },
+        {
+            "node_id": 402,
+            "value": "parcelas_visualize = FileAttachment(\"parcelas_visualize.parquet\")"
+        },
+        {
+            "node_id": 404,
+            "value": "geoparquet = await import(\"https://cdn.jsdelivr.net/npm/geoparquet/+esm\")"
+        },
+        {
+            "node_id": 406,
+            "value": "parcelas = geoparquet.toGeoJson({\n  file: await parcelas_visualize.arrayBuffer()\n})"
+        }
+    ],
+    "owner": {
+        "id": "0872758a204f0865",
+        "avatar_url": "https://avatars.observableusercontent.com/avatar/6dd22f808895df1c1b6bf7b993cd8fdd80ab51e00da483158f377460152db460",
+        "login": "arturo2r",
+        "name": "Arturo Rebolledo",
+        "bio": "Economics students and Frontend Developer .",
+        "home_url": "https://arturo2r.github.io",
+        "type": "team",
+        "tier": "starter_2024"
+    },
+    "creator": {
+        "id": "969d582acfb8b470",
+        "avatar_url": "https://avatars.observableusercontent.com/avatar/6dd22f808895df1c1b6bf7b993cd8fdd80ab51e00da483158f377460152db460",
+        "login": "arturo2r",
+        "name": "Arturo Rebolledo",
+        "bio": "Economics students and Frontend Developer .",
+        "home_url": "https://arturo2r.github.io",
+        "tier": "public"
+    },
+    "authors": [
+        {
+            "id": "969d582acfb8b470",
+            "avatar_url": "https://avatars.observableusercontent.com/avatar/6dd22f808895df1c1b6bf7b993cd8fdd80ab51e00da483158f377460152db460",
+            "name": "Arturo Rebolledo",
+            "login": "arturo2r",
+            "bio": "Economics students and Frontend Developer .",
+            "home_url": "https://arturo2r.github.io",
+            "tier": "public",
+            "approved": true,
+            "description": ""
+        }
+    ],
+    "collections": [],
+    "files": [
+        {
+            "id": "d0c49792300ec7f39e17bcaab27def05c4f5ca1587f2b683f302a88c88bbbec1c07d134221c610a6f01b4f8917164cacd39cfaf02e7c9d9b368cb3ff81521940",
+            "url": "https://static.observableusercontent.com/files/d0c49792300ec7f39e17bcaab27def05c4f5ca1587f2b683f302a88c88bbbec1c07d134221c610a6f01b4f8917164cacd39cfaf02e7c9d9b368cb3ff81521940",
+            "download_url": "https://static.observableusercontent.com/files/d0c49792300ec7f39e17bcaab27def05c4f5ca1587f2b683f302a88c88bbbec1c07d134221c610a6f01b4f8917164cacd39cfaf02e7c9d9b368cb3ff81521940?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27arbolado.parquet",
+            "name": "arbolado.parquet",
+            "create_time": "2025-05-31T16:27:47.165Z",
+            "mime_type": "application/octet-stream",
+            "status": "public",
+            "size": 2613511,
+            "content_encoding": null,
+            "private_bucket_id": null
+        },
+        {
+            "id": "335c2391bb35ba56bf88ca139453b59ef4f4fb00fea3d3b7a87471a146fba09faad170eed80fb557277b7fa4fa73516c469922c362e808f31889198ce1c907c2",
+            "url": "https://static.observableusercontent.com/files/335c2391bb35ba56bf88ca139453b59ef4f4fb00fea3d3b7a87471a146fba09faad170eed80fb557277b7fa4fa73516c469922c362e808f31889198ce1c907c2",
+            "download_url": "https://static.observableusercontent.com/files/335c2391bb35ba56bf88ca139453b59ef4f4fb00fea3d3b7a87471a146fba09faad170eed80fb557277b7fa4fa73516c469922c362e808f31889198ce1c907c2?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27barrios.geojson",
+            "name": "barrios.geojson",
+            "create_time": "2025-05-31T17:58:35.986Z",
+            "mime_type": "application/geo+json",
+            "status": "public",
+            "size": 1202601,
+            "content_encoding": null,
+            "private_bucket_id": null
+        },
+        {
+            "id": "24283329a5c53dc2bbc4640031df5c8f4e83a29b1b75ef24648ab551a26b000c0f17afe5ad26cffd20960a27dce73d94be94d21bfebf499d183b6735c4b9e2ce",
+            "url": "https://static.observableusercontent.com/files/24283329a5c53dc2bbc4640031df5c8f4e83a29b1b75ef24648ab551a26b000c0f17afe5ad26cffd20960a27dce73d94be94d21bfebf499d183b6735c4b9e2ce",
+            "download_url": "https://static.observableusercontent.com/files/24283329a5c53dc2bbc4640031df5c8f4e83a29b1b75ef24648ab551a26b000c0f17afe5ad26cffd20960a27dce73d94be94d21bfebf499d183b6735c4b9e2ce?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27tress.geojson",
+            "name": "tress.geojson",
+            "create_time": "2025-05-31T17:59:03.811Z",
+            "mime_type": "application/geo+json",
+            "status": "public",
+            "size": 18430734,
+            "content_encoding": null,
+            "private_bucket_id": null
+        },
+        {
+            "id": "7517d5fab6bf42b78029e7e17da1b61185816bf47c87eec3d7f3379410671fbe33917863234771f88eab8b6fadd956dd8a6deaa6869a1e2f5e2fbdd2a855c07a",
+            "url": "https://static.observableusercontent.com/files/7517d5fab6bf42b78029e7e17da1b61185816bf47c87eec3d7f3379410671fbe33917863234771f88eab8b6fadd956dd8a6deaa6869a1e2f5e2fbdd2a855c07a",
+            "download_url": "https://static.observableusercontent.com/files/7517d5fab6bf42b78029e7e17da1b61185816bf47c87eec3d7f3379410671fbe33917863234771f88eab8b6fadd956dd8a6deaa6869a1e2f5e2fbdd2a855c07a?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27barrios_arboles.geojson",
+            "name": "barrios_arboles.geojson",
+            "create_time": "2025-05-31T18:54:39.116Z",
+            "mime_type": "application/geo+json",
+            "status": "public",
+            "size": 1022553,
+            "content_encoding": null,
+            "private_bucket_id": null
+        },
+        {
+            "id": "81a1040f1c68da730a1d7de9fb31cee23f9363f830d4d24d1079b396dc0dc7364d5781daf568b5599ee0aed863ec2e187b40338c67dd2ff9164e446e148facee",
+            "url": "https://static.observableusercontent.com/files/81a1040f1c68da730a1d7de9fb31cee23f9363f830d4d24d1079b396dc0dc7364d5781daf568b5599ee0aed863ec2e187b40338c67dd2ff9164e446e148facee",
+            "download_url": "https://static.observableusercontent.com/files/81a1040f1c68da730a1d7de9fb31cee23f9363f830d4d24d1079b396dc0dc7364d5781daf568b5599ee0aed863ec2e187b40338c67dd2ff9164e446e148facee?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27parcelas_visualize.parquet",
+            "name": "parcelas_visualize.parquet",
+            "create_time": "2025-05-31T22:50:58.003Z",
+            "mime_type": "application/octet-stream",
+            "status": "public",
+            "size": 31038058,
+            "content_encoding": null,
+            "private_bucket_id": null
+        },
+        {
+            "id": "d3ded5b1bf9b157c9cc590defdcd59c2ae3238b6312b0490819b368c9c1fd19393718f0bc1185e0a1f8b376dd3204ee0ea8279ae7d718bac2570e1b6ab5ac2ee",
+            "url": "https://static.observableusercontent.com/files/d3ded5b1bf9b157c9cc590defdcd59c2ae3238b6312b0490819b368c9c1fd19393718f0bc1185e0a1f8b376dd3204ee0ea8279ae7d718bac2570e1b6ab5ac2ee",
+            "download_url": "https://static.observableusercontent.com/files/d3ded5b1bf9b157c9cc590defdcd59c2ae3238b6312b0490819b368c9c1fd19393718f0bc1185e0a1f8b376dd3204ee0ea8279ae7d718bac2570e1b6ab5ac2ee?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27centros%25403.geojson",
+            "name": "centros@3.geojson",
+            "create_time": "2025-06-01T00:20:49.369Z",
+            "mime_type": "application/geo+json",
+            "status": "public",
+            "size": 422,
+            "content_encoding": null,
+            "private_bucket_id": null
+        },
+        {
+            "id": "c3f695810498d59cf1981821b536887d461d06693df5cb960e432954be49d8363a620a24608a7231b470380372b3e2d673d1679e218c949e02709c8ff7ccdd4f",
+            "url": "https://static.observableusercontent.com/files/c3f695810498d59cf1981821b536887d461d06693df5cb960e432954be49d8363a620a24608a7231b470380372b3e2d673d1679e218c949e02709c8ff7ccdd4f",
+            "download_url": "https://static.observableusercontent.com/files/c3f695810498d59cf1981821b536887d461d06693df5cb960e432954be49d8363a620a24608a7231b470380372b3e2d673d1679e218c949e02709c8ff7ccdd4f?response-content-disposition=attachment%3Bfilename*%3DUTF-8%27%27parcelas_distancias.parquet",
+            "name": "parcelas_distancias.parquet",
+            "create_time": "2025-06-01T01:10:38.080Z",
+            "mime_type": "application/octet-stream",
+            "status": "public",
+            "size": 30967061,
+            "content_encoding": null,
+            "private_bucket_id": null
+        }
+    ],
+    "comments": [],
+    "commenting_lock": null,
+    "suggestion_from": null,
+    "suggestions_to": [],
+    "version": 586,
+    "title": "Todos los arboles detectados",
+    "license": null,
+    "copyright": "",
+    "nodes": [
+        {
+            "id": 0,
+            "name": "",
+            "value": "# Todos los arboles detectados",
+            "pinned": false,
+            "mode": "md",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 8,
+            "name": null,
+            "value": "dbClient = DuckDBClient.of({ arbolado: FileAttachment(\"./arbolado.parquet\") })",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 49,
+            "name": "todos",
+            "value": "SELECT * FROM arbolado",
+            "pinned": true,
+            "mode": "sql",
+            "data": {
+                "source": {
+                    "name": "dbClient",
+                    "type": "cell",
+                    "dialect": "duckdb"
+                }
+            },
+            "outputs": []
+        },
+        {
+            "id": "tmp-0",
+            "name": "",
+            "value": "<img src=\"barranquilla_remote_sensing/717_BARRANQUILLA_satellite.png\" style=\"display: block; margin: auto; max-width: 500px;\"/>",
+            "mode": "html",
+            "outputs": []
+        },
+        {
+            "id": 388,
+            "name": "",
+            "value": "**Arboles en pantalla** ${puntos.length}",
+            "pinned": false,
+            "mode": "md",
+            "data": {},
+            "outputs": []
+        },
+        {
+            "id": 80,
+            "name": null,
+            "value": "maping = {\r\n  let container = DOM.element(\"div\", {\r\n    style: `width:${width}px;height:${width * 1.6}px`\r\n  });\r\n\r\n  let map = L.map(container).setView([10.99, -74.8], 18);\r\n  let mapLayer = L.tileLayer(\r\n    \"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}\",\r\n    {\r\n      attribution:\r\n        \"Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community\"\r\n    }\r\n  ).addTo(map);\r\n\r\n  let query = `SELECT * FROM arbolado`;\r\n\r\n  let data = await dbClient.query(query);\r\n\r\n  return Object.assign(container, { map });\r\n}",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 131,
+            "name": null,
+            "value": "mutable puntos = []",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 150,
+            "name": null,
+            "value": "maping.map.on(\"moveend\", async () => {\r\n  const bounds = maping.map.getBounds();\r\n  console.log(bounds);\r\n  const query = `\r\n    SELECT lat, lon FROM arbolado\r\n    WHERE lat BETWEEN ${bounds.getSouth()} AND ${bounds.getNorth()}\r\n    AND lon BETWEEN ${bounds.getWest()} AND ${bounds.getEast()};\r\n  `;\r\n  const result = await dbClient.query(query);\r\n\r\n  mutable puntos = result;\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 223,
+            "name": null,
+            "value": "puntos.forEach(({ lat, lon }) =>\r\n  L.circle([lat, lon], {\r\n    radius: 2,\r\n    fillColor: \"green\",\r\n    fillOpacity: 0.8,\r\n    stroke: false\r\n  }).addTo(maping.map)\r\n)",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 88,
+            "name": null,
+            "value": "html`<link href='${resolve(\r\n  \"leaflet@1.2.0/dist/leaflet.css\"\r\n)}' rel='stylesheet' />`",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 235,
+            "name": null,
+            "value": "Plot.plot({\r\n  width: 1600,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.6,\r\n      color: \"spectral\",\r\n      title: (d) => `${d.properties.NOMBRE}`\r\n    }),\r\n    Plot.dot(todos, {\r\n      x: \"lon\",\r\n      y: \"lat\",\r\n      strokeOpacity: 0.6,\r\n      color: \"green\",\r\n      stroke: \"darkgreen\",\r\n      r: 0.3\r\n    })\r\n  ]\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 379,
+            "name": null,
+            "value": "viewof calc = Inputs.select([\"Por cantidad\", \"Por metro\"], {\r\n  label: \"Calculo por barrio\"\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 295,
+            "name": null,
+            "value": "Plot.plot({\r\n  height: 3600,\r\n  marginLeft: 180,\r\n  width: 1000,\r\n  y: {\r\n    grid: true,\r\n    label: \"Barrio\"\r\n  },\r\n  x: {\r\n    axis: \"both\",\r\n    grid: true,\r\n    label: \"Arboles detectados\"\r\n  },\r\n  marks: [\r\n    Plot.gridX({ strokeDasharray: \"5,3\", strokeOpacity: 0.4 }),\r\n    Plot.gridY({ strokeDasharray: \"5,3\", strokeOpacity: 0.4 }),\r\n    Plot.barX(arbolesporbarrio, {\r\n      x: calc == \"Por cantidad\" ? \"arboles\" : \"pormetro\",\r\n      fill: calc == \"Por cantidad\" ? \"arboles\" : \"pormetro\",\r\n      y: \"NOMBRE\",\r\n      sort: { y: \"x\", reverse: true }\r\n    }),\r\n    Plot.ruleX([0])\r\n  ],\r\n  color: {\r\n    scheme: \"Greens\", // Change color scheme\r\n    unknown: \"Greens\", // Polygons with unknown broadband values are gray\r\n    type: \"linear\", // Linear scale for color progression\r\n    legend: true, // Add the legend\r\n    domain: calc == \"Por cantidad\" ? [0, 4000] : [0, 0.012] // Update the value domain to span 0 to 100% access\r\n  }\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 340,
+            "name": null,
+            "value": "Plot.plot({\r\n  width: 1600,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios_arboles, {\r\n      fill: (d) =>  d.properties.arboles,\r\n      title: (d) => `${d.properties.NOMBRE}`\r\n    }),\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.6,\r\n    })\r\n  ],\r\n  color: {\r\n    scheme: \"Greens\", // Change color scheme\r\n    unknown: \"Greens\", // Polygons with unknown broadband values are gray\r\n    type: \"linear\", // Linear scale for color progression\r\n    legend: true, // Add the legend\r\n    domain: [0, 4000] // Update the value domain to span 0 to 100% access\r\n  }\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 247,
+            "name": null,
+            "value": "barrios = FileAttachment(\"./barrios.geojson\").json()\r\n",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 568,
+            "name": null,
+            "value": "Plot.plot({\r\n  width: \"600\",\r\n  height: \"400\",\r\n  marks: [\r\n    Plot.ruleX(\r\n      [\r\n        d3.quantile(\r\n          barrios_arboles.features.map((d) => d.properties.arboles),\r\n          0.75\r\n        )\r\n      ],\r\n      {\r\n        strokeOpacity: 0.7\r\n      }\r\n    ),\r\n    Plot.ruleX(\r\n      [\r\n        d3.quantile(\r\n          barrios_arboles.features.map((d) => d.properties.arboles),\r\n          0.25\r\n        )\r\n      ],\r\n      {\r\n        strokeOpacity: 0.7\r\n      }\r\n    ),\r\n    Plot.ruleX([\r\n      d3.mean(barrios_arboles.features.map((d) => d.properties.arboles))\r\n    ]),\r\n    Plot.dot(\r\n      barrios_arboles.features,\r\n      Plot.dodgeY(\"middle\", {\r\n        x: (d) => d.properties.arboles,\r\n        r: (d) => d.properties.arboles,\r\n        fill: (d) => d.properties.arboles,\r\n        title: (d) =>\r\n          `${d.properties.NOMBRE} \\n arboles: ${d.properties.arboles}`\r\n      })\r\n    )\r\n  ],\r\n  color: {\r\n    scheme: \"Greens\", // Change color scheme\r\n    unknown: \"Greens\", // Polygons with unknown broadband values are gray\r\n    type: \"linear\", // Linear scale for color progression\r\n    legend: true, // Add the legend\r\n    domain: [0, 4000] // Update the value domain to span 0 to 100% access\r\n  }\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 578,
+            "name": null,
+            "value": "Plot.plot({\r\n  marks: [\r\n    // Histograma\r\n    Plot.rectY(\r\n      barrios_arboles,\r\n      Plot.binX(\r\n        { y: \"count\", thresholds: \"freedman-diaconis\" },\r\n        {\r\n          x: \"arboles\",\r\n          fill: \"arboles\",\r\n          title: (d) =>\r\n            `${d.properties.NOMBRE} \\n arboles: ${d.properties.arboles}`\r\n        }\r\n      )\r\n    ),\r\n    // Línea base\r\n    Plot.ruleY([0])\r\n  ],\r\n  color: {\r\n    scheme: \"Greens\",\r\n    unknown: \"Greens\",\r\n    type: \"linear\",\r\n    legend: true,\r\n    domain: [0, 4000]\r\n  },\r\n  x: {\r\n    label: \"Número de árboles\"\r\n  },\r\n  y: {\r\n    label: \"Frecuencia / Densidad\"\r\n  }\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 399,
+            "name": "",
+            "value": "## Descripción grafica de las parcelas",
+            "pinned": false,
+            "mode": "md",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 402,
+            "name": null,
+            "value": "parcelas_visualize = FileAttachment(\"./parcelas_visualize.parquet\")",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 406,
+            "name": null,
+            "value": "parcelas = geoparquet.toGeoJson({\r\n  file: await parcelas_visualize.arrayBuffer()\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 395,
+            "name": "",
+            "value": "Graficas por añadir pre modelo\r\n- [x] Static, choropleth de parcelas por cercania a los dos centros, colorear cada centro distinto\r\n- [x] Static, choropleth cantidad de arboles cercano por parcela\r\n- [x] Static, choropleth estrato por parcela\r\n- [x] Static, choropleth precio de metro cuadrado por parcela\r\n",
+            "pinned": false,
+            "mode": "md",
+            "data": {},
+            "outputs": []
+        },
+        {
+            "id": 454,
+            "name": "",
+            "value": "## Parcelas por valor de metro cuadrado",
+            "pinned": false,
+            "mode": "md",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 446,
+            "name": null,
+            "value": "Plot.plot({\r\n  width: 800,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.2,\r\n    }),\r\n    Plot.geo(parcelas, {\r\n      fillOpacity: 1,\r\n      fill: (d) => d.properties.VALOR_COMERCIAL_2023\r\n    })\r\n  ],\r\n  color: {\r\n    legend: true // Add the legend\r\n  }\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 470,
+            "name": "",
+            "value": "## Parcelas por estrato",
+            "pinned": false,
+            "mode": "md",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 458,
+            "name": null,
+            "value": "Plot.plot({\r\n  title: \"Parcelas por estrato socioeconómico\",\r\n  caption: \"Cada parcela está coloreada según su estrato socioeconómico actual, permitiendo visualizar la distribución espacial de los diferentes estratos en la ciudad.\",\r\n  width: 800,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.2,\r\n    }),\r\n    Plot.geo(parcelas, {\r\n      fill: (d) => d.properties.ESTRATOACT\r\n    })\r\n  ],\r\n  color: {\r\n    scheme: \"Turbo\",\r\n    type: \"categorical\",\r\n    unknown: \"\",\r\n    legend: true // Add the legend\r\n  }\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 535,
+            "name": null,
+            "value": "Plot.plot({\r\n  width: 800,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.2,\r\n    }),\r\n    Plot.geo(parcelas, {\r\n      fill: (d) => d.properties.Uso_Actual_Suelo\r\n    })\r\n  ],\r\n  color: {\r\n    scheme: \"Turbo\",\r\n    type: \"categorical\",\r\n    unknown: \"transparent\",\r\n    undefined: \"gray\",\r\n    legend: true // Add the legend\r\n  }\r\n})",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 472,
+            "name": "",
+            "value": "## Parcelas por cercania a los centros",
+            "pinned": false,
+            "mode": "md",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 545,
+            "name": null,
+            "value": "Plot.plot({\r\n  width: 800,\r\n  projection: {\r\n    type: \"reflect-y\",\r\n    domain: barrios\r\n  },\r\n  marks: [\r\n    Plot.geo(barrios, {\r\n      strokeOpacity: 0.2,\r\n    }),\r\n    Plot.geo(parcelas, {\r\n      fill: (d) =>\r\n          d.properties.distancia_El_Golf\r\n    })\r\n  ],\r\n  color: {\r\n    scheme: \"Turbo\",\r\n    type: \"linear\",\r\n    legend: true // Add the legend\r\n  }\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 508,
+            "name": null,
+            "value": "centros = FileAttachment(\"./centros.geojson\").json()",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 297,
+            "name": null,
+            "value": "barrios_arboles = FileAttachment(\"./barrios_arboles.geojson\").json()",
+            "pinned": false,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 307,
+            "name": null,
+            "value": "arbolesporbarrio = barrios_arboles.features.map((feat) => {\r\n  return {\r\n    ...feat.properties,\r\n    pormetro: feat.properties.arboles / feat.properties.AREA_M2\r\n  };\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 248,
+            "name": null,
+            "value": "tress = FileAttachment(\"./tress.geojson\").json()",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 349,
+            "name": null,
+            "value": "import { Plot } from \"@mkfreeman/plot-tooltip\"",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 404,
+            "name": null,
+            "value": "geoparquet = await import(\"https://cdn.jsdelivr.net/npm/geoparquet/+esm\")",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 538,
+            "name": null,
+            "value": "distancias = geoparquet.toGeoJson({\r\n  file: await parcelas_distancias.arrayBuffer()\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 539,
+            "name": null,
+            "value": "parcelas_distancias = FileAttachment(\"./parcelas_distancias.parquet\")",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 553,
+            "name": "",
+            "value": "## Regresiones",
+            "pinned": false,
+            "mode": "md",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 555,
+            "name": null,
+            "value": "Plot.plot({\r\n  marks: [\r\n    Plot.dot(parcelas_datos, {\r\n      x: \"ESTRATOACT\",\r\n      y: \"\"\r\n    }),\r\n    Plot.linearRegressionY(parcelas_datos, {\r\n      x: \"ESTRATOACT\",\r\n      y: \"Valor_Metro\",\r\n      stroke: \"red\"\r\n    })\r\n  ]\r\n})",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        },
+        {
+            "id": 563,
+            "name": null,
+            "value": "parcelas_datos = parcelas.features.map((f) => f.properties)",
+            "pinned": true,
+            "mode": "js",
+            "data": null,
+            "outputs": []
+        }
+    ],
+    "resolutions": [
+        {
+            "type": "notebook",
+            "specifier": "@cmudig/duckdb",
+            "value": "357f1a71f976f173@1092"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@mkfreeman/plot-tooltip",
+            "value": "67d1b2c32f1883c4@669"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@observablehq/plot-cheatsheets-marks",
+            "value": "d2dffac0e42406e8@3045"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@observablehq/cheatsheet-utilities",
+            "value": "794aa914fd015c9e@3360"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@nebrius/indented-toc",
+            "value": "9bed702f80a3797e@402"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@observablehq/plot-exploration-penguins",
+            "value": "32eeadb67cb4cbcb@1472"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@mbostock/pbcopy",
+            "value": "ab3e70b29c480e6d@83"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@zanarmstrong/highlight-color-w-dropdown",
+            "value": "8d6618bb2d7befdd@199"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@jashkenas/inputs",
+            "value": "e93997d5089d7165@2303"
+        },
+        {
+            "type": "notebook",
+            "specifier": "@observablehq/plot-stack",
+            "value": "33bc32700f22adb1@887"
+        }
+    ],
+    "schedule": null,
+    "last_view_time": null
+}
